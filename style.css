@@ -22,13 +22,20 @@ body {
 
 
 /* header is written with a hashtag because it is an ID */
+
+
 #header {
     width: 100%;
     height: 100vh;
+    position: relative;
+
+    background-color: #000000; /* match your Photopea black background */
     background-image: url(images/portfolio.png);
     background-size: cover;
-    background-position: center;
+    background-position: center right; /* keeps the portrait on the right */
+    background-repeat: no-repeat;
 }
+
 
 .container {
     padding: 10px 10%;
@@ -85,8 +92,7 @@ nav ul li a:hover::after {
 .header-text {
     margin-top: 20%;
     font-size: 30px;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.85)
-
+     text-shadow: 2px 2px 8px #8c8579
 }
 
 .header-text h1 {
