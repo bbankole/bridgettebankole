@@ -274,6 +274,7 @@ nav ul li a:hover::after {
     position: relative;
     overflow: hidden;
     aspect-ratio: 1 / 1;
+    /* matches the overlay corners */
 }
 
 .work img {
@@ -281,7 +282,7 @@ nav ul li a:hover::after {
     height: 100%;
     display: block;
     object-fit: cover;
-    transition: transform 0.5s;
+    transition: transform 0.5s ease;
 }
 
 .work img.logo-bg {
@@ -291,14 +292,11 @@ nav ul li a:hover::after {
 }
 
 .layer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     background: linear-gradient(rgba(251, 253, 255, 0.92), rgba(206, 192, 179, 0.96));
-    border-radius: 10px;
-    position: absolute;
-    inset: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -307,45 +305,58 @@ nav ul li a:hover::after {
     text-align: center;
     font-size: 14px;
     opacity: 0;
+    pointer-events: none; /* prevents invisible layer from blocking clicks */
     transition: opacity 0.35s ease;
-}
-
-.layer p {
-    color: #0d0d0d;
+    overflow-y: auto;
 }
 
 .layer h3 {
     color: #0d0d0d;
     font-weight: 500;
-    margin-bottom: 0.75rem;
-    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    margin-bottom: 0.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
 }
 
 .layer p {
-    line-height: 1.45;
+    color: #0d0d0d;
+    line-height: 1.4;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
     max-width: 100%;
 }
 
 .layer a {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     flex-shrink: 0;
-    color:#6f95bd;
+    color: #6f95bd;
     text-decoration: none;
     font-size: 18px;
-    line-height: 52px;
+    line-height: 44px;
     background: #cec0b3;
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     text-align: center;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.layer a:hover {
+    background: #0d0d0d;
+    color: #cec0b3;
+    transform: scale(1.08);
 }
 
 .work:hover img {
     transform: scale(1.05);
 }
 
+/* Keep the padded logo card clean without zooming its edges */
+.work:hover img.logo-bg {
+    transform: scale(1.02);
+}
+
 .work:hover .layer {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .btn {
