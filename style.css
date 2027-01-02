@@ -26,18 +26,32 @@ body {
 #header {
     width: 100%;
     height: 100vh;
+    position: relative; /* anchors the grain overlay inside #header */
     background-color: #080808;
     background-image:
-        /* Left-side fade pulled slightly left so it stops at the jacket edge, not your cheek */
         linear-gradient(to right, #080808 54%, rgba(8, 8, 8, 0.75) 58%, transparent 63%),
-        /* Right-side fade pulled slightly right so it clears your face and fades only the outer jacket */
         linear-gradient(to left, #080808 8%, rgba(8, 8, 8, 0.75) 13%, transparent 18%),
-        /* Top & bottom fade */
         linear-gradient(to bottom, #080808 10%, transparent 26%, transparent 82%, #080808 98%),
         url("images/portfolio_img.png");
     background-repeat: no-repeat;
     background-size: 100% 100%, 100% 100%, 100% 100%, auto 88vh;
     background-position: center, center, center, right 16% bottom;
+}
+
+/* Faint film grain overlay */
+#header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* keeps nav links clickable */
+    opacity: 0.04;        /* subtle grain; try 0.03–0.07 to taste */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 1;
+}
+
+#header .container {
+    position: relative;
+    z-index: 2; /* keeps your nav and text crisp above the grain */
 }
 .container {
     padding: 10px 10%;
@@ -94,7 +108,7 @@ nav ul li a:hover::after {
 .header-text {
     margin-top: 20%;
     font-size: 30px;
-     text-shadow: 2px 2px 8px #8c8579
+    text-shadow: 1px px px #8c8579; /* add a semicolon at the end if it's missing */
 }
 
 .header-text h1 {
