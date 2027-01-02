@@ -28,10 +28,10 @@ body {
     height: 100vh;
     background-color: #080808;
     background-image:
-        /* Left-side fade shifted slightly left to match the inward portrait */
-        linear-gradient(to right, #080808 50%, rgba(8, 8, 8, 0.8) 59%, transparent 68%),
-        /* Right-side fade */
-        linear-gradient(to left, #080808 4%, rgba(8, 8, 8, 0.75) 12%, transparent 21%),
+        /* Left-side fade pulled slightly left so it stops at the jacket edge, not your cheek */
+        linear-gradient(to right, #080808 54%, rgba(8, 8, 8, 0.75) 58%, transparent 63%),
+        /* Right-side fade pulled slightly right so it clears your face and fades only the outer jacket */
+        linear-gradient(to left, #080808 8%, rgba(8, 8, 8, 0.75) 13%, transparent 18%),
         /* Top & bottom fade */
         linear-gradient(to bottom, #080808 10%, transparent 26%, transparent 82%, #080808 98%),
         url("images/portfolio_img.png");
@@ -39,8 +39,6 @@ body {
     background-size: 100% 100%, 100% 100%, 100% 100%, auto 88vh;
     background-position: center, center, center, right 16% bottom;
 }
-
-
 .container {
     padding: 10px 10%;
 }
@@ -471,14 +469,18 @@ nav .fas {
     display: none;
 }
 
-@media only screen and (max-width: 600px){
+@media only screen and (max-width: 600px) {
     #header {
-        background-image: url(images/phone-bckg.png);
+        background-image: url("images/phone-bckg.png");
+        background-repeat: no-repeat;
+        background-size: cover;         /* keeps aspect ratio—no more squishing */
+        background-position: center top; /* keeps your face/head centered */
+        min-height: 100svh;             /* accounts for mobile browser address bars */
     }
 
-    .header-text{
-        margin-top: 100%;
-        font-size: 16px;    
+    .header-text {
+        margin-top: 115%; /* adjust up/down if it overlaps your jacket or gets cut off */
+        font-size: 16px;
     }
 
     .header-text h1 {
